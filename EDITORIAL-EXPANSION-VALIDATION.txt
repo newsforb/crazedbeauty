@@ -1,0 +1,8 @@
+Crazed Beauty expansion validation
+Date: 2026-12-27
+HTML pages: 526
+Sitemap URLs: 526
+New editorial pages: 8
+Individual treatment history sections: 57
+Missing links to new content pages: 0
+ZIP integrity: PASS
