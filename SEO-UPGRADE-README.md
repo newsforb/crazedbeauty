@@ -27,3 +27,10 @@ Build date: 27 December 2026
 3. Validate HTML, JSON-LD, canonical and hreflang URLs; test all forms on mobile.
 4. Test YouTube, TikTok and Instagram embeds in the production domain, and confirm privacy/cookie consent requirements before enabling third-party scripts.
 5. Add provider-owned booking URLs and verified menu/pricing data through a maintained provider data workflow before claiming live booking integration.
+
+## Navigation and search
+- The shared navigation is responsive, includes a language menu for published locales, and provides a site-wide search form.
+- Search is generated from the static page titles, descriptions and visible content in `search-index.json`; queries run in the browser and are not sent to a search provider.
+- Search results are limited to the first 40 matches and link to the canonical page routes.
+- Published locale folders currently cover English, French, Spanish, German, Arabic, Chinese, Italian and Portuguese. Additional full-site translations are not included in this build; do not add `hreflang` links to locale pages until their translated routes exist.
+- All HTML routes have canonical URLs and breadcrumb structured data. Titles, descriptions, social metadata and the XML sitemap are kept in sync by the site build/update workflow.
