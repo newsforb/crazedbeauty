@@ -1,0 +1,7 @@
+Crazed Beauty SEO upgrade validation
+HTML pages: 518
+Sitemap URLs: 518
+Metadata / JSON-LD errors: 0
+Missing internal links: 0
+Creator content: {'creator_profiles': 46, 'video_iframes': 4, 'instagram_posts': 2}
+Languages: en, fr, es, de, ar, zh, it, pt
