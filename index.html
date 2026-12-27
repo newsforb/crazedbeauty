@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Crazed Beauty: find beauticians, salons and spas nearby and explore beauty treatments.">
+<title>Crazed Beauty | Find Beauticians Near You</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font:17px/1.5 "Times New Roman",Times,serif}
+.wrap{width:min(1180px,100% - 32px);margin:auto}
+header{border-bottom:2px solid #000;padding:24px 0 32px}
+.brand{margin:0 0 28px;border-bottom:1px solid #000;padding-bottom:10px;font-size:1.3rem}
+h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:.98;font-weight:normal;margin:0 0 18px}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:normal;margin:42px 0 12px}
+h3{font-size:1.4rem;font-weight:normal;margin:0 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+a{color:inherit;text-underline-offset:3px}
+input,select,button{font:inherit;color:#000;background:#fff;border:1px solid #000;border-radius:0;padding:9px 12px;min-height:44px}
+button{background:#000;color:#fff;cursor:pointer}
+button:hover,button:focus-visible{background:#fff;color:#000}
+.bar{display:flex;flex-wrap:wrap;gap:10px;border:1px solid #000;padding:12px;margin-bottom:14px}
+.bar input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:13px}
+.card{border:1px solid #000;padding:16px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.card p{margin:0}
+.card button,.card .end{margin-top:auto;align-self:flex-start}
+.small{font-size:.86rem}
+.note{border-top:2px solid #000;padding-top:16px;margin-top:42px}
+footer{border-top:1px solid #000;padding:16px 0 28px;margin-top:32px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="brand">CRAZED BEAUTY</p>
+  <h1>Find your beautician.</h1>
+  <p>Search for beauty salons, hairdressers and massage businesses near you, or explore treatments and find one that suits what you need.</p>
+  <p><a href="#finder">Find nearby</a> &nbsp; <a href="#suggest">Get suggestions</a> &nbsp; <a href="#treatments">All treatments</a></p>
+</div></header>
+
+<main class="wrap">
+<section id="finder">
+  <h2>Beauticians near you</h2>
+  <form class="bar" id="search-form">
+    <input id="place" type="search" aria-label="Town, suburb or postcode" placeholder="Town, suburb or postcode">
+    <button>Search this place</button>
+    <button type="button" id="gps">Use my location</button>
+  </form>
+  <div class="bar">
+    <select id="radius" aria-label="Distance">
+      <option value="2000">Within 2 km</option>
+      <option value="5000" selected>Within 5 km</option>
+      <option value="10000">Within 10 km</option>
+      <option value="25000">Within 25 km</option>
+    </select>
+    <select id="type" aria-label="Business type">
+      <option value="">All business types</option>
+      <option value="beauty">Beauty salons and spas</option>
+      <option value="hairdresser">Hairdressers and barbers</option>
+      <option value="massage">Massage</option>
+    </select>
+    <input id="name" type="search" aria-label="Filter by name or speciality" placeholder="Filter by name or speciality (e.g. nails)">
+  </div>
+  <p id="status" aria-live="polite">Finding your approximate area…</p>
+  <div class="grid" id="results"></div>
+  <p class="small">Listings come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> and may be incomplete or out of date. Check treatments, qualifications and opening hours with the business. Your approximate location is estimated from your IP address by ipwho.is; searches are sent to OpenStreetMap services.</p>
+</section>
+
+<section id="suggest">
+  <h2>Suggested treatments</h2>
+  <div class="bar">
+    <select id="goal" aria-label="What would you like help with?">
+      <option value="">What would you like help with?</option>
+    </select>
+  </div>
+  <div class="grid" id="suggestions" aria-live="polite"></div>
+</section>
+
+<section id="treatments">
+  <h2>Treatment guide</h2>
+  <div class="bar">
+    <input id="t-search" type="search" aria-label="Search treatments" placeholder="Search treatments">
+    <select id="t-cat" aria-label="Category"><option value="">All categories</option></select>
+  </div>
+  <p id="t-count" class="small" aria-live="polite"></p>
+  <div class="grid" id="t-grid"></div>
+</section>
+
+<section class="note">
+  <h3>Before you book</h3>
+  <p>Ask for a patch test before tints, dyes, lash adhesive or lifting solutions, usually at least 48 hours ahead. Tell your practitioner about pregnancy, allergies, skin conditions and medicines (especially isotretinoin, retinoids and blood thinners).</p>
+  <p>Injectables, deeper peels and some laser treatments carry real medical risks. See a suitably qualified, registered practitioner and check the rules where you live. See a doctor about changing moles, infections or persistent skin problems.</p>
+</section>
+</main>
+<footer><div class="wrap">CRAZED BEAUTY · Find beauticians and treatments</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+// [category, business type, treatments as "Name: description"]
+const groups = [
+ ["Facials and skin","beauty",["Classic facial: cleanse, exfoliation, mask and massage","Hydrating facial: adds moisture to dry or tight skin","Deep-cleansing facial: targets congestion and oiliness","LED light therapy: light-based skin session","Dermaplaning: removes surface dead skin and fine hair","Microdermabrasion: mechanical exfoliation","Chemical peel: acid exfoliation for tone and texture","Microneedling: tiny needles to improve texture","Back facial: cleansing and exfoliation for the back"]],
+ ["Brows and lashes","beauty",["Brow shaping: wax, thread or tweeze","Brow tint: deepens brow colour","Brow lamination: sets brow hairs in place","Microblading: semi-permanent hair-like strokes","Lash lift: curls natural lashes","Lash tint: darkens natural lashes","Lash extensions: adds length and volume"]],
+ ["Nails, hands and feet","beauty",["Manicure: nail shaping, cuticle care and polish","Pedicure: foot and toenail care","Gel polish: longer-wearing cured colour","Acrylic nails: sculpted extensions","Builder gel: strengthening overlay or extension","Dip powder: powder-based nail colour","Paraffin treatment: warm wax for dry hands or feet"]],
+ ["Hair removal","beauty",["Waxing: face or body hair removed from the root","Sugaring: sugar-paste hair removal","Threading: precise facial hair removal","Laser hair removal: long-term hair reduction","IPL: pulsed light hair reduction","Electrolysis: treats individual follicles"]],
+ ["Hair","hairdresser",["Cut and style: shape and finish","Blow-dry: wash and styling","Colour: all-over tint or root touch-up","Highlights and balayage: dimensional lightening","Keratin smoothing: reduces frizz","Conditioning treatment: mask for dry or damaged hair","Extensions: adds length or fullness","Perm or relaxer: changes curl pattern","Scalp treatment: cleansing and care","Barbering: cuts, fades and beard grooming"]],
+ ["Massage and body","massage",["Swedish massage: gentle to medium relaxation massage","Deep tissue massage: firmer, targeted pressure","Hot stone massage: heated stones and massage","Aromatherapy massage: massage with scented oils","Pregnancy massage: adapted for pregnancy by trained therapists","Lymphatic massage: very light rhythmic strokes","Reflexology: pressure on the feet","Body scrub: all-over exfoliation","Body wrap: masks and wraps for the skin"]],
+ ["Makeup and tanning","beauty",["Occasion makeup: events and photos","Bridal makeup: trial and wedding-day application","Makeup lesson: learn your own routine","Spray tan: sunless colour"]],
+ ["Cosmetic and clinical","beauty",["Anti-wrinkle injections: prescription treatment; medical practitioners only","Dermal fillers: injected volume; choose a medical practitioner","Skin-boosters: injected hydration; choose a medical practitioner","Permanent makeup: tattooed brows, lips or liner","Teeth whitening: see a registered dental professional"]]
+];
+const treatments = groups.flatMap(([cat, type, list]) => list.map(s => {
+  const [name, desc] = s.split(": ");
+  return { name, desc, cat, type };
+}));
+
+const goals = {
+  "Dry or dull skin": ["Hydrating facial","Dermaplaning","Body scrub"],
+  "Breakouts and congestion": ["Deep-cleansing facial","LED light therapy","Back facial"],
+  "Uneven tone or texture": ["Chemical peel","Microneedling","Microdermabrasion"],
+  "Low-effort mornings": ["Lash lift","Brow lamination","Gel polish"],
+  "Stress and tension": ["Swedish massage","Aromatherapy massage","Reflexology"],
+  "Wedding or big event": ["Bridal makeup","Cut and style","Manicure","Spray tan"],
+  "Frizzy or tired hair": ["Keratin smoothing","Conditioning treatment","Scalp treatment"],
+  "Unwanted hair": ["Waxing","Threading","Laser hair removal"]
+};
+
+function treatmentCard(t) {
+  const card = el("article", "", "card");
+  const button = el("button", "Find nearby");
+  button.onclick = () => {
+    $("type").value = t.type;
+    $("name").value = "";
+    show();
+    $("finder").scrollIntoView({behavior: "smooth"});
+  };
+  card.append(el("p", t.cat, "small"), el("h3", t.name), el("p", t.desc[0].toUpperCase() + t.desc.slice(1) + "."), button);
+  return card;
+}
+
+function showTreatments() {
+  const q = $("t-search").value.trim().toLowerCase();
+  const list = treatments.filter(t => (!$("t-cat").value || t.cat === $("t-cat").value) &&
+    (t.name + " " + t.desc + " " + t.cat).toLowerCase().includes(q));
+  $("t-count").textContent = list.length ? list.length + " treatments" : "No treatments match. Try a shorter word.";
+  $("t-grid").replaceChildren(...list.map(treatmentCard));
+}
+groups.forEach(g => $("t-cat").add(new Option(g[0])));
+Object.keys(goals).forEach(g => $("goal").add(new Option(g)));
+$("t-search").oninput = $("t-cat").onchange = showTreatments;
+$("goal").onchange = () => $("suggestions").replaceChildren(
+  ...(goals[$("goal").value] || []).map(n => treatmentCard(treatments.find(t => t.name === n))));
+
+let places = [], origin = null, label = "", latest = 0;
+
+function km(a, b) {
+  const r = d => d * Math.PI / 180;
+  const h = Math.sin(r(b[0]-a[0])/2)**2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(r(b[1]-a[1])/2)**2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+
+async function getJSON(url, options) {
+  const res = await fetch(url, options);
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
+}
+
+async function load() {
+  if (!origin) return;
+  const run = ++latest;
+  $("status").textContent = "Searching near " + label + "…";
+  places = [];
+  $("results").replaceChildren();
+  const query = `[out:json][timeout:25];nwr["shop"~"^(beauty|hairdresser|massage)$"](around:${$("radius").value},${origin[0]},${origin[1]});out center 800;`;
+  try {
+    const data = await getJSON("https://overpass-api.de/api/interpreter", {method: "POST", body: new URLSearchParams({data: query})});
+    if (run !== latest) return;
+    if (data.remark) throw new Error(data.remark);
+    places = data.elements.filter(e => e.tags && e.tags.name).map(e => ({
+      tags: e.tags,
+      distance: km(origin, [e.lat ?? e.center.lat, e.lon ?? e.center.lon]),
+      link: `https://www.openstreetmap.org/${e.type}/${e.id}`
+    })).sort((a, b) => a.distance - b.distance);
+    show();
+    if (data.elements.length >= 800) $("status").textContent += " This is a busy area, so choose a smaller distance for complete results.";
+  } catch {
+    if (run === latest) $("status").textContent = "The listings service didn’t respond. Wait a moment and search again, or try a smaller distance.";
+  }
+}
+
+function show() {
+  if (!origin) return;
+  const q = $("name").value.trim().toLowerCase();
+  const list = places.filter(p => (!$("type").value || p.tags.shop === $("type").value) &&
+    [p.tags.name, p.tags.beauty, p.tags.description].join(" ").toLowerCase().includes(q));
+  $("status").textContent = list.length
+    ? `${list.length} places near ${label}, nearest first.`
+    : `No matching places near ${label}. Widen the distance or clear the filters.`;
+  $("results").replaceChildren(...list.slice(0, 60).map(p => {
+    const t = p.tags, card = el("article", "", "card");
+    const address = [t["addr:housenumber"], t["addr:street"], t["addr:suburb"], t["addr:city"]].filter(Boolean).join(" ");
+    card.append(el("h3", t.name), el("p", `About ${p.distance.toFixed(1)} km away (straight line)`, "small"));
+    [address, t.beauty && "Listed for: " + t.beauty.replace(/[;_]/g, " "), t.opening_hours && "Hours: " + t.opening_hours, t.phone || t["contact:phone"]]
+      .filter(Boolean).forEach(x => card.append(el("p", x)));
+    const site = t.website || t["contact:website"];
+    const a = el("a", site && /^https?:\/\//i.test(site) ? "Visit website" : "View on map", "end");
+    a.href = site && /^https?:\/\//i.test(site) ? site : p.link;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    card.append(a);
+    return card;
+  }));
+  if (list.length > 60) $("status").textContent += " Showing the closest 60.";
+}
+
+function setOrigin(lat, lon, name) {
+  origin = [lat, lon];
+  label = name;
+  load();
+}
+
+// "token" stops a slow earlier lookup from replacing a newer choice
+let token = 0;
+
+$("search-form").onsubmit = async e => {
+  e.preventDefault();
+  const q = $("place").value.trim(), mine = ++token;
+  if (!q) return;
+  $("status").textContent = "Looking up " + q + "…";
+  try {
+    const [hit] = await getJSON("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(q));
+    if (mine !== token) return;
+    if (!hit) return $("status").textContent = "Place not found. Add the state or country and search again.";
+    setOrigin(+hit.lat, +hit.lon, hit.display_name.split(",").slice(0, 2).join(","));
+  } catch {
+    $("status").textContent = "Place search is unavailable. Try “Use my location”.";
+  }
+};
+
+$("gps").onclick = () => {
+  const mine = ++token;
+  const fail = () => $("status").textContent = "Your location isn’t available. Type a town or postcode instead.";
+  if (!navigator.geolocation) return fail();
+  $("status").textContent = "Waiting for your location…";
+  navigator.geolocation.getCurrentPosition(p => {
+    if (mine === token) setOrigin(p.coords.latitude, p.coords.longitude, "your location");
+  }, fail, {timeout: 10000});
+};
+
+$("radius").onchange = load;
+$("type").onchange = $("name").oninput = show;
+
+showTreatments();
+getJSON("https://ipwho.is/").then(d => {
+  if (token) return;
+  if (!d.success) throw new Error();
+  setOrigin(d.latitude, d.longitude, (d.city || "your area") + " (approximate)");
+}).catch(() => {
+  if (!token) $("status").textContent = "Type a town or postcode, or use your location.";
+});
+</script>
+</body>
+</html>
