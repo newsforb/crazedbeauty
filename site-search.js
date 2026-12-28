@@ -23,6 +23,19 @@
     });
   }
 
+  // Mark the current section so the same navigation remains useful on deep pages.
+  const normalizePath = path => {
+    const withoutIndex = path.replace(/index\.html$/i, "");
+    return withoutIndex.endsWith("/") ? withoutIndex : `${withoutIndex}/`;
+  };
+  const currentPath = normalizePath(window.location.pathname);
+  document.querySelectorAll(".site-nav-primary, .nav-explore-links a").forEach(link => {
+    const targetPath = normalizePath(new URL(link.href, window.location.href).pathname);
+    if (targetPath !== "/" && (currentPath === targetPath || currentPath.startsWith(targetPath))) {
+      link.setAttribute("aria-current", "page");
+    }
+  });
+
   const form = document.getElementById("site-search-page-form");
   if (!form) return;
   const input = document.getElementById("site-search-page-input");
