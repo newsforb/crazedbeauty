@@ -9,6 +9,7 @@ Build date: 28 December 2026
 - Five London treatment comparison pages, a London hub and a London price guide with dated, linked examples from public provider menus and booking listings; five “best treatment in London” comparison pages explain how to compare providers without claiming an unverified winner.
 - Booking-platform guide covering Fresha, Treatwell, Booksy, Square Appointments and Phorest, with a distinction between direct links, widgets and API integration.
 - Creator directory with 46 selected profile links across Instagram, TikTok and YouTube, plus four video embeds (two YouTube and two TikTok) and two Instagram post embeds, with direct links as fallbacks.
+- 46 standalone creator bio pages generated from the public-profile links and editorial focus already listed in the creator directory; bios avoid unverified personal details, credentials and implied partnerships.
 - Italian and Portuguese homepages, treatment indexes, eight category landing pages per locale, and translated price / booking / creator / London hubs. Individual detailed treatment guides are not yet fully translated into Italian or Portuguese; those category pages state when their detailed guide links to English.
 - Home search can be prefilled with `?service=...&category=...&location=...`; the service is shown as search context because OSM business categories do not verify treatment menus. Provider cards display an OSM booking URL only when the record contains a supported booking tag.
 - Refreshed XML sitemap with the new HTML URLs and last-modified date.
@@ -33,6 +34,8 @@ Build date: 28 December 2026
 
 ## Navigation and search
 - The shared navigation is responsive, includes a language menu for published locales, and provides a site-wide search form.
+- When changing creator cards, run `node scripts/build-creator-profiles.js` before `node scripts/build-static-indexes.js` to regenerate bio routes and refresh the search index, human-readable sitemap and XML sitemap.
+- The first 1,000-plus-word guide expansion batch is maintained in `scripts/expand-guide-batch.js`; after applying it, run `node scripts/build-static-indexes.js` to refresh the mega page and search content.
 - Search is generated from the static page titles, descriptions and visible content in `search-index.json`; queries run in the browser and are not sent to a search provider.
 - Search results are limited to the first 40 matches and link to the canonical page routes.
 - Full-site locale folders cover English, French, Spanish, German, Arabic, Chinese, Italian and Portuguese. A Russian landing page is available at `/ru/`, but Russian subpages are not yet translated; do not add `hreflang` links until translated routes exist.
