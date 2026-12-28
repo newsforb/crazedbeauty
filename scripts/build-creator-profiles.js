@@ -206,8 +206,8 @@ directoryHtml = directoryHtml.replace(/<article class="card">([\s\S]*?)<\/articl
   return `<article class="card">${body}${body.includes(`/creators/profiles/${slug}/`) ? "" : bioLink}</article>`;
 });
 
-if (generated !== 46) {
-  throw new Error(`Expected 46 creator cards; generated ${generated}`);
+if (generated !== 53) {
+  throw new Error(`Expected 53 creator cards; generated ${generated}`);
 }
 fs.writeFileSync(directoryPath, directoryHtml);
 console.log(`Generated ${generated} creator bio pages.`);
