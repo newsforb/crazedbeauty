@@ -1,17 +1,20 @@
 # Crazed Beauty SEO and content upgrade
 
-Build date: 27 December 2026
+Build date: 28 December 2026
 
 ## Included
 - Updated homepage SEO title/description and stronger internal navigation; added explicit location + treatment search intent handling without falsely filtering OSM records by unverified treatment names.
 - Open Graph and Twitter metadata on existing HTML pages; WebPage structured data where missing; BreadcrumbList structured data on English treatment detail pages.
-- `hreflang` alternates emitted only when the corresponding language URL exists, plus an eight-language selector.
+- `hreflang` alternates emitted only when the corresponding language URL exists, plus a language selector for available locale landing pages.
 - Five London treatment comparison pages, a London hub and a London price guide with dated, linked examples from public provider menus and booking listings; five “best treatment in London” comparison pages explain how to compare providers without claiming an unverified winner.
 - Booking-platform guide covering Fresha, Treatwell, Booksy, Square Appointments and Phorest, with a distinction between direct links, widgets and API integration.
 - Creator directory with 46 selected profile links across Instagram, TikTok and YouTube, plus four video embeds (two YouTube and two TikTok) and two Instagram post embeds, with direct links as fallbacks.
 - Italian and Portuguese homepages, treatment indexes, eight category landing pages per locale, and translated price / booking / creator / London hubs. Individual detailed treatment guides are not yet fully translated into Italian or Portuguese; those category pages state when their detailed guide links to English.
 - Home search can be prefilled with `?service=...&category=...&location=...`; the service is shown as search context because OSM business categories do not verify treatment menus. Provider cards display an OSM booking URL only when the record contains a supported booking tag.
 - Refreshed XML sitemap with the new HTML URLs and last-modified date.
+- Added `/everything/`, a long-form, scrollable guide with section jump links and a filterable directory of published pages by language; full article text is available inline in expandable sections, while original pages remain at their own URLs.
+- Added sitewide links to the all-in-one guide, promotions hub and human-readable sitemap.
+- Added locally hosted Unsplash photography throughout the all-in-one guide, including skin care, hair tools, red nail art, foot massage, London, Paris and creator imagery; image sources and license notes are recorded under `assets/images/everything/`.
 
 ## Important limitations
 - Local business records still come from OpenStreetMap and may be incomplete or stale. The finder does not verify that an individual business offers the selected treatment, and it does not ingest that business's menu, ratings or availability.
@@ -32,5 +35,5 @@ Build date: 27 December 2026
 - The shared navigation is responsive, includes a language menu for published locales, and provides a site-wide search form.
 - Search is generated from the static page titles, descriptions and visible content in `search-index.json`; queries run in the browser and are not sent to a search provider.
 - Search results are limited to the first 40 matches and link to the canonical page routes.
-- Published locale folders currently cover English, French, Spanish, German, Arabic, Chinese, Italian and Portuguese. Additional full-site translations are not included in this build; do not add `hreflang` links to locale pages until their translated routes exist.
+- Full-site locale folders cover English, French, Spanish, German, Arabic, Chinese, Italian and Portuguese. A Russian landing page is available at `/ru/`, but Russian subpages are not yet translated; do not add `hreflang` links until translated routes exist.
 - All HTML routes have canonical URLs and breadcrumb structured data. Titles, descriptions, social metadata and the XML sitemap are kept in sync by the site build/update workflow.
