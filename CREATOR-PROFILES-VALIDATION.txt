@@ -1,0 +1,45 @@
+Crazed Beauty people directory validation
+Date: 28 December 2026
+
+Published creator / beauty-industry people records: 397
+Unique names: 397
+Unique public profile URLs: 397
+Unique profile slugs: 397
+Generated individual bio pages: 397
+Search-indexed creator bios: 397
+Creator profile URLs in XML sitemap: 397
+Total HTML pages: 951
+Total XML sitemap URLs: 951
+Broken local href/src/poster targets: 0
+
+Context source coverage:
+- 344 records include a separate editorial, official, industry or contributor-directory context link.
+- 53 earlier records link directly to their public social profile and do not have a separate contextual source URL.
+- Each profile page distinguishes directory classification from professional credentials or endorsement.
+
+Directory behaviour:
+- Search by name, focus, category and platform.
+- Filter by category and by Instagram, TikTok or YouTube.
+- 24 results per page with previous/next controls.
+- Data stored in creators/creators.json.
+- One static profile page generated for every unique record.
+- Directory data and profile pages are included in the global search index and XML sitemap.
+
+Syntax checks:
+- creator-directory.js: passed
+- scripts/build-creator-profiles.js: passed
+- scripts/build-static-indexes.js: passed
+- scripts/import-creator-profiles.js: passed
+
+Build commands:
+  node scripts/build-creator-profiles.js
+  node scripts/build-static-indexes.js
+
+Bulk import:
+  node scripts/import-creator-profiles.js path/to/your-profiles.csv
+
+Scale testing:
+- A separate 2,767-record stress test previously passed in an isolated copy. Temporary stress-test records are not included in this production dataset.
+
+Scope:
+This is a curated public-source directory and not an exhaustive census of everyone working in beauty worldwide. Public profile links and directory inclusion do not independently verify current activity, professional credentials, location, availability or partnership.

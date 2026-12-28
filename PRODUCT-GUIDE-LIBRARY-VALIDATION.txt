@@ -1,0 +1,26 @@
+CRAZED BEAUTY PRODUCT GUIDE LIBRARY VALIDATION
+Date: 2026-12-28
+
+Original HTML pages: 1,014
+New HTML pages: 2,101
+  - Main product guide directory: 1
+  - Product family overview hubs: 100
+  - Product use-case guides: 2,000
+Total HTML pages: 3,115
+Product families: 100
+Search index entries: 3,115
+XML sitemap URLs: 3,115
+All pages include the Product Selection Guides navigation link: PASS (3,115/3,115)
+Internal local href links: PASS (0 broken)
+Generated-page metadata, canonical, JSON-LD and shared stylesheet checks: PASS
+Generated leaf guide word count: PASS (minimum 628 words; average 668 words)
+Generated guide titles: PASS (unique across 2,101 pages)
+JSON manifest and search-index parse: PASS
+XML sitemap parse: PASS
+JavaScript syntax checks: PASS (7 files)
+
+Content integrity notes:
+- 2,000 new guides are product-category/use-case explainers, not invented SKU pages.
+- No new manufacturer ingredient lists, prices, stock states or performance claims were fabricated.
+- Existing named brand/product pages were retained.
+- Community database links are signposted as discovery aids; current pack labels remain authoritative.

@@ -1,7 +1,31 @@
-Crazed Beauty SEO upgrade validation
-HTML pages: 518
-Sitemap URLs: 518
-Metadata / JSON-LD errors: 0
-Missing internal links: 0
-Creator content: {'creator_profiles': 46, 'video_iframes': 4, 'instagram_posts': 2}
-Languages: en, fr, es, de, ar, zh, it, pt
+Crazed Beauty site build validation
+Date: 28 December 2026
+
+HTML pages: 951
+XML sitemap URLs: 951
+Creator records: 397
+Generated creator bio pages: 397
+Creator profiles in search index: 397
+Creator profile URLs in XML sitemap: 397
+Broken internal href/src/poster references: 0
+
+Creator directory:
+- Search by creator name, focus, category and platform.
+- Filter by category and Instagram, TikTok or YouTube.
+- 24 result cards per page with previous/next navigation.
+- 397 unique profiles and dedicated static bio pages.
+- 344 profiles have a separate contextual source link; 53 legacy records link to their public social profile.
+- Search index and XML sitemap regenerated.
+
+JavaScript syntax:
+- creator-directory.js: passed
+- scripts/build-creator-profiles.js: passed
+- scripts/build-static-indexes.js: passed
+- scripts/import-creator-profiles.js: passed
+
+Visual system:
+- Shared black Times New Roman typography on white.
+- Black borders and text; no grey UI surfaces.
+- Shared navigation and responsive page layouts retained.
+
+Full internal target validation scanned all generated HTML href, src and poster references: zero broken local targets.

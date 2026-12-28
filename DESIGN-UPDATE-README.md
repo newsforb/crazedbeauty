@@ -25,5 +25,5 @@ This update applies a consistent black-and-white visual system to the Crazed Bea
 
 - `site-enhancements.css` — shared visual system for all pages.
 - `site-search.js` — current-section navigation state; existing menu and search behaviour retained.
-- All 607 HTML pages — compact shared navigation and accessibility anchor.
+- All 607 original HTML pages — compact shared navigation and accessibility anchor. The creator expansion subsequently brought the site to 615 HTML pages; see `CREATOR-PROFILES-EXPANSION.md`.
 - `index.html` — revised homepage introduction and page shortcuts.

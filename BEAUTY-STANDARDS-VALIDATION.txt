@@ -1,0 +1,8 @@
+Beauty Standards page validation
+HTML pages: 964
+Search index entries: 964
+Navigation menus updated: 963
+New page appears in search index: yes
+New page appears in XML sitemap: yes
+Homepage and Beauty Worlds links: yes
+Broken local links on new page: 0

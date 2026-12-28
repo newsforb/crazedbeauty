@@ -202,6 +202,7 @@ if (htmlFiles.includes(everythingPagePath)) {
       preview: preview.replace(/\s+/g, " ").trim().slice(0, 240),
       title: visibleText(titleTag[1]),
       url,
+      isCreatorProfile: url.startsWith("/creators/profiles/"),
     };
     if (!pagesByLanguage.has(lang)) pagesByLanguage.set(lang, new Map());
     const pagesByCategory = pagesByLanguage.get(lang);
@@ -223,6 +224,9 @@ if (htmlFiles.includes(everythingPagePath)) {
             .sort((a, b) => a.title.localeCompare(b.title))
             .map(page => {
               const preview = page.preview ? `<p class="mega-preview">${escapeHtml(page.preview)}</p>` : "";
+              if (page.isCreatorProfile) {
+                return `<li data-mega-item><h4><a href="${escapeHtml(page.url)}">${escapeHtml(page.title)}</a></h4>${preview}<p class="small"><a href="${escapeHtml(page.url)}">Open creator profile</a></p></li>`;
+              }
               return `<li data-mega-item><h4><a href="${escapeHtml(page.url)}">${escapeHtml(page.title)}</a></h4>${preview}<details class="mega-full-text"><summary>Read the full page here</summary><p class="small"><a href="${escapeHtml(page.url)}">Open the original page and its media</a></p><article>${page.content}</article></details></li>`;
             })
             .join("");
@@ -269,10 +273,13 @@ for (const file of htmlFiles) {
   const languageTag = html.match(/<html\b[^>]*>/i);
   const main = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [null, ""])[1];
 
+  const titleText = visibleText(titleTag[1]);
+  const descriptionText = descriptionTag ? decodeHtml(attributes(descriptionTag).content || "") : "";
+  const isCreatorProfile = relative.startsWith("creators/profiles/");
   searchEntries.push({
-    title: visibleText(titleTag[1]),
-    description: descriptionTag ? decodeHtml(attributes(descriptionTag).content || "") : "",
-    content: visibleText(main || ""),
+    title: titleText,
+    description: descriptionText,
+    content: isCreatorProfile ? `${titleText} ${descriptionText}` : visibleText(main || ""),
     url: canonicalTag ? new URL(attributes(canonicalTag).href).pathname : new URL(url).pathname,
     lang: languageTag ? attributes(languageTag[0]).lang || "en" : "en",
   });

@@ -8,8 +8,8 @@
   align-items: center;
   padding: 14px;
   margin: 18px 0;
-  border: 1px solid #d4d4d4;
-  border-radius: 10px;
+  border: 1px solid #000;
+  border-radius: 0;
   background: #fff;
 }
 
@@ -23,7 +23,7 @@
   padding: 10px 0;
   margin: 0 0 16px;
   background: #fff;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #000;
   scrollbar-width: thin;
 }
 
@@ -48,7 +48,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 10px;
+  border-radius: 0;
   object-fit: cover;
 }
 
@@ -59,7 +59,7 @@
 .mega-hero-image figcaption,
 .mega-image figcaption {
   margin-top: 6px;
-  color: #555;
+  color: #000;
   font-size: .86rem;
 }
 
@@ -92,8 +92,8 @@
 
 .mega-image {
   overflow: hidden;
-  border: 1px solid #ddd;
-  border-radius: 10px;
+  border: 1px solid #000;
+  border-radius: 0;
   background: #fff;
 }
 
@@ -117,14 +117,16 @@
 .mega-toc a {
   flex: 0 0 auto;
   padding: 8px 11px;
-  border: 1px solid #ccc;
-  border-radius: 999px;
+  border: 1px solid #000;
+  border-radius: 0;
   text-decoration: none;
 }
 
 .mega-toc a:hover,
 .mega-toc a:focus-visible {
-  background: #f1f1f1;
+  background: #000;
+  color: #fff;
+  border-color: #000;
 }
 
 .mega-toolbar {
@@ -137,8 +139,8 @@
   align-items: center;
   padding: 14px;
   margin: 18px 0;
-  border: 1px solid #d4d4d4;
-  border-radius: 10px;
+  border: 1px solid #000;
+  border-radius: 0;
   background: #fff;
 }
 
@@ -146,8 +148,8 @@
   width: 100%;
   min-height: 44px;
   padding: 9px 12px;
-  border: 1px solid #777;
-  border-radius: 5px;
+  border: 1px solid #000;
+  border-radius: 0;
   font: inherit;
 }
 
@@ -158,7 +160,7 @@
 
 .mega-language {
   padding: 4px 0 18px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #000;
 }
 
 .mega-language h3 {
@@ -172,8 +174,8 @@
 }
 
 .mega-category {
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: 1px solid #000;
+  border-radius: 0;
   background: #fff;
 }
 
@@ -194,7 +196,7 @@
 
 .mega-category > ul > li > .mega-preview {
   margin: 4px 0 0;
-  color: #555;
+  color: #000;
 }
 
 .mega-full-text {
@@ -209,8 +211,8 @@
   width: 100%;
   min-height: 44px;
   padding: 9px 12px;
-  border: 1px solid #777;
-  border-radius: 5px;
+  border: 1px solid #000;
+  border-radius: 0;
   font: inherit;
 }
 
@@ -221,7 +223,7 @@
 
 .sitemap-language {
   padding: 4px 0 18px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #000;
 }
 
 .sitemap-language h2 {
@@ -235,8 +237,8 @@
 }
 
 .sitemap-category {
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: 1px solid #000;
+  border-radius: 0;
   background: #fff;
 }
 
@@ -281,7 +283,7 @@
 }
 
 :focus-visible {
-  outline: 3px solid #2455a4;
+  outline: 3px solid #000;
   outline-offset: 3px;
 }
 
