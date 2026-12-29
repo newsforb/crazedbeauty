@@ -1,6 +1,6 @@
 # Crazed Beauty SEO and content upgrade
 
-Build date: 28 December 2026
+Build date: 29 December 2026
 
 ## Included
 - Updated homepage SEO title/description and stronger internal navigation; added explicit location + treatment search intent handling without falsely filtering OSM records by unverified treatment names.
@@ -13,7 +13,7 @@ Build date: 28 December 2026
 - Italian and Portuguese homepages, treatment indexes, eight category landing pages per locale, and translated price / booking / creator / London hubs. Individual detailed treatment guides are not yet fully translated into Italian or Portuguese; those category pages state when their detailed guide links to English.
 - Home search can be prefilled with `?service=...&category=...&location=...`; the service is shown as search context because OSM business categories do not verify treatment menus. Provider cards display an OSM booking URL only when the record contains a supported booking tag.
 - Refreshed XML sitemap with the new HTML URLs and last-modified date.
-- Added `/everything/`, a long-form, scrollable guide with section jump links and a filterable directory of published pages by language; full article text is available inline in expandable sections, while original pages remain at their own URLs.
+- Added `/everything/`, a filterable directory of published pages by language with section navigation and short summaries; each entry opens its canonical source page rather than duplicating full article text.
 - Added sitewide links to the all-in-one guide, promotions hub and human-readable sitemap.
 - Added locally hosted Unsplash photography throughout the all-in-one guide, including skin care, hair tools, red nail art, foot massage, London, Paris and creator imagery; image sources and license notes are recorded under `assets/images/everything/`.
 
@@ -39,4 +39,14 @@ Build date: 28 December 2026
 - Search is generated from the static page titles, descriptions and visible content in `search-index.json`; queries run in the browser and are not sent to a search provider.
 - Search results are limited to the first 40 matches and link to the canonical page routes.
 - Full-site locale folders cover English, French, Spanish, German, Arabic, Chinese, Italian and Portuguese. A Russian landing page is available at `/ru/`, but Russian subpages are not yet translated; do not add `hreflang` links until translated routes exist.
-- All HTML routes have canonical URLs and breadcrumb structured data. Titles, descriptions, social metadata and the XML sitemap are kept in sync by the site build/update workflow.
+- All HTML routes have canonical URLs, unique titles, meta descriptions and an HTML language declaration. Breadcrumb structured data is present on supported page types rather than being asserted as a global requirement. Titles, descriptions, search index and XML sitemap are kept in sync by the static build workflow.
+
+## SEO implementation update (29 December 2026)
+- Updated 57 English detailed treatment pages with treatment-led titles, unique descriptions, Open Graph and X/Twitter metadata, a concise introductory answer, visible Q&A content and links to relevant concern guides.
+- Connected nine existing concern/topic guides to relevant treatment pages and added direct homepage links to key concerns.
+- Added `/editorial-policy/` to disclose the site's editorial approach, evidence expectations, directory-data limitations and correction/update standards; linked it from the shared Explore navigation across the site.
+- Marked `/search/` and `/sitemap/` as `noindex,follow`; the static builder excludes noindex URLs from the XML sitemap and browser search index.
+- Reworked `/everything/` into a canonical-link directory with short previews, reducing the generated page from approximately 17 MB to approximately 1.3 MB.
+- Added 35 responsive WebP variants for nine existing JPEG assets and configured responsive picture sources, dimensions and lazy-loading hints for 16 image instances.
+- Added `scripts/seo-audit.js` and `scripts/optimize-site-images.py` for repeatable validation and asset optimization.
+- See `SEO-IMPLEMENTATION-REPORT.md`, `SEO-DEPLOYMENT-CHECKLIST.md` and `BUILD-VALIDATION.txt` for audit results and outstanding production tasks.

@@ -32,7 +32,7 @@ function decodeHtml(text) {
     .replace(/&nbsp;/g, " ");
 }
 
-function visibleText(html) {
+function visibleText(html, limit = 1400) {
   return decodeHtml(html
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
     .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
@@ -41,7 +41,19 @@ function visibleText(html) {
     .replace(/<[^>]+>/g, " "))
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 1400);
+    .slice(0, limit);
+}
+
+function isNoindex(html) {
+  const robotsTag = [...html.matchAll(/<meta\b[^>]*>/gi)]
+    .map(match => match[0])
+    .find(tag => attributes(tag).name?.toLowerCase() === "robots");
+  return /\bnoindex\b/i.test(robotsTag ? attributes(robotsTag).content || "" : "");
+}
+
+function groupedPageCount(groups) {
+  return [...groups.values()].reduce((total, categories) =>
+    total + [...categories.values()].reduce((subtotal, pages) => subtotal + pages.length, 0), 0);
 }
 
 function inlineMainContent(main, idPrefix) {
@@ -93,6 +105,7 @@ if (htmlFiles.includes(humanSitemapPath)) {
   for (const file of htmlFiles) {
     if (file === humanSitemapPath) continue;
     const html = fs.readFileSync(file, "utf8");
+    if (isNoindex(html)) continue;
     const relative = path.relative(root, file).split(path.sep).join("/");
     const titleTag = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
     if (!titleTag) throw new Error(`Missing title in ${relative}`);
@@ -121,6 +134,7 @@ if (htmlFiles.includes(humanSitemapPath)) {
     pagesByCategory.get(category).push(entry);
   }
 
+  const humanSitemapPageCount = groupedPageCount(pagesByLanguage);
   const groups = [...pagesByLanguage.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([lang, categories]) => {
@@ -144,7 +158,7 @@ if (htmlFiles.includes(humanSitemapPath)) {
     .join("");
 
   let sitemapHtml = fs.readFileSync(humanSitemapPath, "utf8");
-  const main = `<main class="wrap"><header class="hero"><p class="eyebrow">Browse the whole site</p><h1>Site map</h1><p class="lede">Browse pages by language and section, or filter the list by title. The XML sitemap is available for search engines and automated tools.</p></header><section class="sitemap-toolbar" aria-label="Filter sitemap"><label for="sitemap-filter">Filter pages</label><input id="sitemap-filter" type="search" autocomplete="off" placeholder="Type a page title or topic"/><p id="sitemap-count" aria-live="polite">${htmlFiles.length - 1} pages listed.</p></section><div class="sitemap-groups">${groups}</div><p class="small"><a href="/sitemap.xml">Open the XML sitemap</a></p></main>`;
+  const main = `<main class="wrap"><header class="hero"><p class="eyebrow">Browse the whole site</p><h1>Site map</h1><p class="lede">Browse pages by language and section, or filter the list by title. The XML sitemap is available for search engines and automated tools.</p></header><section class="sitemap-toolbar" aria-label="Filter sitemap"><label for="sitemap-filter">Filter pages</label><input id="sitemap-filter" type="search" autocomplete="off" placeholder="Type a page title or topic"/><p id="sitemap-count" aria-live="polite">${humanSitemapPageCount} pages listed.</p></section><div class="sitemap-groups">${groups}</div><p class="small"><a href="/sitemap.xml">Open the XML sitemap</a></p></main>`;
   if (!/<main\b[^>]*>[\s\S]*?<\/main>/i.test(sitemapHtml)) {
     throw new Error("The human sitemap page must contain a main element");
   }
@@ -171,6 +185,7 @@ if (htmlFiles.includes(everythingPagePath)) {
   for (const file of htmlFiles) {
     if (file === everythingPagePath) continue;
     const html = fs.readFileSync(file, "utf8");
+    if (isNoindex(html)) continue;
     const relative = path.relative(root, file).split(path.sep).join("/");
     const titleTag = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
     if (!titleTag) throw new Error(`Missing title in ${relative}`);
@@ -194,10 +209,9 @@ if (htmlFiles.includes(everythingPagePath)) {
     const preview = descriptionTag
       ? decodeHtml(attributes(descriptionTag).content || "")
       : visibleText(main || "");
-    const idPrefix = relative.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
+    if (url === "/search/" || url === "/sitemap/") continue;
     const entry = {
       category,
-      content: inlineMainContent(main || "", idPrefix),
       lang,
       preview: preview.replace(/\s+/g, " ").trim().slice(0, 240),
       title: visibleText(titleTag[1]),
@@ -210,6 +224,7 @@ if (htmlFiles.includes(everythingPagePath)) {
     pagesByCategory.get(category).push(entry);
   }
 
+  const directoryPageCount = groupedPageCount(pagesByLanguage);
   const groups = [...pagesByLanguage.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([lang, categories]) => {
@@ -224,10 +239,8 @@ if (htmlFiles.includes(everythingPagePath)) {
             .sort((a, b) => a.title.localeCompare(b.title))
             .map(page => {
               const preview = page.preview ? `<p class="mega-preview">${escapeHtml(page.preview)}</p>` : "";
-              if (page.isCreatorProfile) {
-                return `<li data-mega-item><h4><a href="${escapeHtml(page.url)}">${escapeHtml(page.title)}</a></h4>${preview}<p class="small"><a href="${escapeHtml(page.url)}">Open creator profile</a></p></li>`;
-              }
-              return `<li data-mega-item><h4><a href="${escapeHtml(page.url)}">${escapeHtml(page.title)}</a></h4>${preview}<details class="mega-full-text"><summary>Read the full page here</summary><p class="small"><a href="${escapeHtml(page.url)}">Open the original page and its media</a></p><article>${page.content}</article></details></li>`;
+              const label = page.isCreatorProfile ? "Open creator profile" : "Read the full page";
+              return `<li data-mega-item><h4><a href="${escapeHtml(page.url)}">${escapeHtml(page.title)}</a></h4>${preview}<p class="small"><a href="${escapeHtml(page.url)}">${label}</a></p></li>`;
             })
             .join("");
           return `<details class="mega-category"><summary>${escapeHtml(label)} (${pages.length})</summary><ul>${links}</ul></details>`;
@@ -246,17 +259,25 @@ if (htmlFiles.includes(everythingPagePath)) {
   everythingHtml = everythingHtml.replace(directoryPattern, `<!-- MEGA_DIRECTORY_START -->${groups}<!-- MEGA_DIRECTORY_END -->`);
   everythingHtml = everythingHtml.replace(
     /<p id="mega-count"[^>]*>[\s\S]*?<\/p>/i,
-    `<p id="mega-count" aria-live="polite">${htmlFiles.length - 1} pages listed.</p>`,
+    `<p id="mega-count" aria-live="polite">${directoryPageCount} pages listed.</p>`,
   );
   everythingHtml = everythingHtml.replace(
     /<p>The directory below is generated from the site's published HTML pages\.[\s\S]*?<\/p>/i,
-    `<p>The directory below is generated from the site's published HTML pages. Expand a language, section and article to read the full text without leaving this page. Inline copies omit scripts and embedded third-party media; use each original page for its complete interactive experience.</p>`,
+    `<p>The directory below is generated from the site's published HTML pages. Expand a language and section to browse page titles and short summaries, then open the original page for the complete guide, sources and interactive features. This index intentionally links to each canonical page instead of duplicating full article text.</p>`,
   );
   fs.writeFileSync(everythingPagePath, everythingHtml);
 }
 
 const searchEntries = [];
 const sitemapEntries = [];
+const sitemapPath = path.join(root, "sitemap.xml");
+const previousSitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, "utf8") : "";
+const previousLastmod = new Map();
+for (const match of previousSitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)) {
+  previousLastmod.set(match[1], match[2]);
+}
+const today = new Date().toISOString().slice(0, 10);
+const xmlEscape = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const relative = path.relative(root, file).split(path.sep).join("/");
@@ -270,26 +291,44 @@ for (const file of htmlFiles) {
   const canonicalTag = [...html.matchAll(/<link\b[^>]*>/gi)]
     .map(match => match[0])
     .find(tag => attributes(tag).rel?.toLowerCase() === "canonical");
+  const robotsTag = [...html.matchAll(/<meta\b[^>]*>/gi)]
+    .map(match => match[0])
+    .find(tag => attributes(tag).name?.toLowerCase() === "robots");
+  const noindex = /\bnoindex\b/i.test(robotsTag ? attributes(robotsTag).content || "" : "");
   const languageTag = html.match(/<html\b[^>]*>/i);
   const main = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [null, ""])[1];
 
   const titleText = visibleText(titleTag[1]);
   const descriptionText = descriptionTag ? decodeHtml(attributes(descriptionTag).content || "") : "";
   const isCreatorProfile = relative.startsWith("creators/profiles/");
-  searchEntries.push({
-    title: titleText,
-    description: descriptionText,
-    content: isCreatorProfile ? `${titleText} ${descriptionText}` : visibleText(main || ""),
-    url: canonicalTag ? new URL(attributes(canonicalTag).href).pathname : new URL(url).pathname,
-    lang: languageTag ? attributes(languageTag[0]).lang || "en" : "en",
-  });
-  sitemapEntries.push(url);
+  const canonicalUrl = canonicalTag ? new URL(attributes(canonicalTag).href, siteUrl) : new URL(url);
+  const canonicalPath = canonicalUrl.pathname;
+  if (!noindex) {
+    searchEntries.push({
+      title: titleText,
+      description: descriptionText,
+      content: isCreatorProfile ? `${titleText} ${descriptionText}` : visibleText(main || "", 800),
+      url: canonicalPath,
+      lang: languageTag ? attributes(languageTag[0]).lang || "en" : "en",
+    });
+
+    const modifiedMeta = [...html.matchAll(/<meta\b[^>]*>/gi)]
+      .map(match => match[0])
+      .find(tag => attributes(tag).property?.toLowerCase() === "article:modified_time");
+    const modifiedValue = modifiedMeta ? attributes(modifiedMeta).content : "";
+    const schemaDate = (html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"/) || [])[1] || "";
+    const lastmod = (modifiedValue.match(/\d{4}-\d{2}-\d{2}/) || [])[0]
+      || schemaDate
+      || previousLastmod.get(canonicalUrl.href)
+      || today;
+    sitemapEntries.push({ url: canonicalUrl.href, lastmod });
+  }
 }
 
 searchEntries.sort((a, b) => a.url.localeCompare(b.url));
 fs.writeFileSync(path.join(root, "search-index.json"), `${JSON.stringify(searchEntries)}\n`);
 
-const lastmod = new Date().toISOString().slice(0, 10);
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.sort().map(url => `  <url>\n    <loc>${url}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`).join("\n")}\n</urlset>\n`;
-fs.writeFileSync(path.join(root, "sitemap.xml"), sitemap);
-console.log(`Built search index and sitemap for ${htmlFiles.length} HTML pages.`);
+sitemapEntries.sort((a, b) => a.url.localeCompare(b.url));
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.map(entry => `  <url>\n    <loc>${xmlEscape(entry.url)}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n  </url>`).join("\n")}\n</urlset>\n`;
+fs.writeFileSync(sitemapPath, sitemap);
+console.log(`Built search index for ${searchEntries.length} indexable pages and sitemap for ${sitemapEntries.length} canonical URLs (${htmlFiles.length} HTML pages scanned).`);

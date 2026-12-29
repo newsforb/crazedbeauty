@@ -1,31 +1,51 @@
 Crazed Beauty site build validation
-Date: 28 December 2026
+Date: 29 December 2026
 
-HTML pages: 951
-XML sitemap URLs: 951
-Creator records: 397
-Generated creator bio pages: 397
-Creator profiles in search index: 397
-Creator profile URLs in XML sitemap: 397
-Broken internal href/src/poster references: 0
+Final SEO audit:
+- HTML files scanned: 3,116
+- Unique canonical routes: 3,116
+- Indexable canonical URLs in XML sitemap: 3,114
+- noindex utility pages excluded from sitemap and browser search index: 2
+- Browser search index entries: 3,114
+- Unique title tags: 3,116
+- Valid JSON-LD blocks parsed: 4,142
+- hreflang alternates checked: 8,846
+- Broken hreflang targets: 0
+- Non-reciprocal hreflang targets: 0
+- Image instances checked: 16
+- Images missing alt text or intrinsic dimensions: 0
+- Broken local image sources: 0
+- Broken local links: 0
+- Duplicate title tags: 0
+- Duplicate canonical routes: 0
+- Sitemap inconsistencies: 0
+- Total SEO audit issues: 0
 
-Creator directory:
-- Search by creator name, focus, category and platform.
-- Filter by category and Instagram, TikTok or YouTube.
-- 24 result cards per page with previous/next navigation.
-- 397 unique profiles and dedicated static bio pages.
-- 344 profiles have a separate contextual source link; 53 legacy records link to their public social profile.
-- Search index and XML sitemap regenerated.
+SEO implementation:
+- 57 English detailed treatment pages updated with unique treatment-led titles/descriptions, social metadata, concise introductory answers and visible FAQs.
+- 57 detailed treatment pages connected to relevant existing concern guides.
+- Nine concern/topic guides connected to relevant treatment pages.
+- Homepage linked directly to key concern guides while retaining its existing treatment-category navigation.
+- Editorial policy page added at /editorial-policy/ and linked from the shared Explore navigation on all 3,116 HTML pages.
+- /search/ and /sitemap/ marked noindex,follow and excluded from the XML sitemap and search index.
+- /everything/ now links to canonical pages with short summaries rather than embedding duplicated article bodies; generated page size is approximately 1.3 MB (was approximately 17 MB in the supplied archive).
+- Nine source JPEG images retained; 35 responsive WebP variants generated. All 16 existing image instances use responsive WebP sources with JPEG fallback, dimensions and lazy-loading hints. At largest generated widths, the WebP assets are approximately 51% smaller in aggregate than the source JPEGs.
 
-JavaScript syntax:
-- creator-directory.js: passed
-- scripts/build-creator-profiles.js: passed
-- scripts/build-static-indexes.js: passed
-- scripts/import-creator-profiles.js: passed
+Build and code checks:
+- XML sitemap: parsed successfully.
+- All JavaScript files: node --check passed.
+- scripts/optimize-site-images.py: Python compilation passed.
+- scripts/build-static-indexes.js: regenerated 3,114 search-index entries and 3,114 sitemap URLs from 3,116 HTML files.
+- scripts/seo-audit.js: passed with zero issues.
 
-Visual system:
-- Shared black Times New Roman typography on white.
-- Black borders and text; no grey UI surfaces.
-- Shared navigation and responsive page layouts retained.
+Creator directory (existing project content):
+- Dedicated creator profile pages: 397.
 
-Full internal target validation scanned all generated HTML href, src and poster references: zero broken local targets.
+Important production checks not performed from this source archive:
+- Google Search Console sitemap submission and indexation diagnosis.
+- Production Core Web Vitals / PageSpeed field measurements.
+- Analytics account installation and conversion tracking.
+- Provider-owned business verification, Google Business Profile management, and provider-specific local business schema.
+- Verification of author credentials, medical reviewers, editorial contact details and any live provider service menus.
+
+See SEO-IMPLEMENTATION-REPORT.md and SEO-DEPLOYMENT-CHECKLIST.md for scope, limitations and production follow-up.

@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+
+# Search and human sitemap pages are crawlable so their noindex directives can be read.
 Sitemap: https://crazedbeauty.com/sitemap.xml
